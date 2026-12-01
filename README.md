@@ -7,14 +7,14 @@ An awesome collection of AI-clonable launch videos.
 ![Launch video collection](assets/collection.png)
 
 [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
-[![References](https://img.shields.io/badge/video_references-101-black)](#table-of-contents)
+[![References](https://img.shields.io/badge/video_references-103-black)](#table-of-contents)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 > A visual collection of launch videos worth studying — with playable MP4s, performance data, and copyable prompts to borrow their motion and vibe for your product with AI.
 
 For founders, designers, and builders making their next product launch. Browse a style, watch a reference, then copy the prompt and make it yours.
 
-**Every entry includes an inline video player, the video file, a remake prompt, and credit to the original creator.** The [live site](https://serenatan.org/launchvideo/) plays videos directly in the cards; all 101 high-resolution reference files are also included in [videos/](videos/).
+**Every entry includes an inline video player, the video file, a remake prompt, and credit to the original creator.** The [live site](https://serenatan.org/launchvideo/) plays videos directly in the cards; all 103 high-resolution reference files are also included in [videos/](videos/).
 
 Inspired by the visual + copyable-prompt format of [Awesome NotebookLM Templates](https://github.com/serenakeyitan/awesome-notebookLM-prompts).
 
@@ -82,6 +82,7 @@ The connector reads the current published library and workflow on every call. Ne
 - [Claude — Whiteboards, Sheets and Data](#claudeai-whiteboards-sheets-data)
 - [Granola — Agent Briefs](#meetgranola-agent-briefs)
 - [Granola — Notes for Agents](#meetgranola-notes-for-agents)
+- [Notion — Notetaker](#notion-notetaker)
 
 ### [C. Pastel UI & Cursor Demos](#pastel-ui-cursor-demos)
 
@@ -117,6 +118,7 @@ The connector reads the current published library and workflow on every call. Ne
 - [Varcyyyy — Grok Bot Kinetic Type](#varcyyyy-grok-bot-kinetic-type)
 - [Contra Labs — Frontier Design Benchmark](#contraben-contra-labs-design-benchmark)
 - [Filippo Carnevale — Everyone Can Build a Product](#filippocarnvl-everyone-can-build-a-product)
+- [Granola — Crunched 2026](#meetgranola-crunched-2026)
 
 ### [E. Dark, Gradient & Mixed Media](#dark-gradient-mixed-media)
 
@@ -2278,6 +2280,51 @@ https://x.com/meetgranola/status/2122745908614037906
 
 ---
 
+<a id="notion-notetaker"></a>
+
+### Notion — Notetaker
+
+https://github.com/user-attachments/assets/367fb0b2-7762-4091-9f69-27f7ee87976d
+
+**1:14 · 16:9 · 52.7K impressions · 17.2K plays**
+
+[▶ Watch video](https://serenatan.org/launchvideo/assets/109.mp4) · [MP4 file](videos/notion-notetaker.mp4) · [Browse with stats](https://serenatan.org/launchvideo/#video-109)
+
+Opens on a pale field as bold type “Meet” is joined by a row of grey dots that morph into a sound-wave, then resolve into “Meet Notion Notetaker.” A second typographic card reads “Capture every idea, decision, and next step.” The film cuts into the Notion app in a macOS window over a flying-parrot wallpaper (workspace “Macaw Labs”): a nearly empty “Project Parrot: Creative Kickoff” page, then a “Get started with” row of pills — Start transcribing, Start a draft, Database — as a large cursor clicks the highlighted transcribe control. A live Transcript tab (waveform, pause and red stop) shows illustrated avatars for Lily and Hugo (“Can you put together a rough list of deliverables before the brainstorm?” / “Can do. See you then!”). A capsule flips from a face icon and “Summarizing...” to a checkmark and “Recap done,” after which the notes fill with Decisions, Action Items and Next steps, each line tagged with hand-drawn avatars. A strikethrough and insertion edit (“On the fly.”) is followed by a yellow highlighter on “Work in “squawk” where possible.” and a “Love this!” comment chip. An intertitle, “It gets to work when the meeting ends,” precedes a cursor click on “Draft a recap” in “Project Parrot: Creative Scoping @Today,” then a board-view “Project Parrot: Creative Tracker” (To-do: Draft launch headline options, assigned to Lily). Intertitle: “It’s got all the answers.” An in-app assistant asks “How can I help you today?”; the prompt “Just got back from PTO. What did I miss?” is typed and sent. A “Working for Ns” list ticks through meetings (Brand Campaign Daily Standup, Project Parrot Creative Tracker, Slack and Notion sources) before a catch-up recap appears. Intertitle: “Right in your shared workspace.” The cursor moves through Home, Chat and Teamspaces in the same parrot-wallpaper window. “And it works with any agent.” A “Project Parrot Hub” card is circled by third-party agent marks (Cursor, Mistral, ChatGPT and others); a hand-drawn avatar asks whether Parrot drove acquisition or expansion, and ChatGPT answers. “All that. In one app.” On a painterly orange field, a glass dock of Zoom, Notion, a green waveform app, a microphone and Slack is edited down to Zoom, Notion and Slack. Closing cards cycle “Use the notetaker trusted by” customer marks (TIME, Cursor, Hinge, Gainsight, Brainlabs, Baseten and others), then “Think together” and the Notion wordmark. Official @NotionHQ feature film, 73.6 seconds. Wallpaper photography (parrots, birds, abstract color) is not code-clonable; avatars are illustrated. An AAC 48 kHz stereo track is present (mean −33.6 dB, peak −11.4 dB).
+
+```text
+Remake this video's motion and vibe for my product:
+https://x.com/NotionHQ/status/2127810930700386391
+```
+
+*Source: [@NotionHQ](https://x.com/NotionHQ/status/2127810930700386391) · 2026-12-01*
+
+<details>
+<summary>Metadata & stats</summary>
+
+| Metadata | Value |
+| --- | --- |
+| Posting account | @NotionHQ |
+| Post date | 2026-12-01 |
+| Stats snapshot (PT) | 2026-12-01 |
+| Post impressions | 52,656 |
+| Video plays | 17,213 |
+| Likes | 442 |
+| Bookmarks | 202 |
+| Reposts | 23 |
+| Replies | 42 |
+| Quotes | 24 |
+| Account followers | 537,929 |
+| Original duration | 1:14 |
+| Included file | 1:14 — full clip |
+| Aspect ratio | 16:9 |
+| Reference resolution | 1920 × 1080 |
+| Audio track | Present |
+
+</details>
+
+---
+
 <a id="pastel-ui-cursor-demos"></a>
 
 ## C. Pastel UI & Cursor Demos
@@ -3590,6 +3637,51 @@ https://x.com/filippocarnvl/status/2124924756122059233
 | Aspect ratio | 16:9 |
 | Reference resolution | 1920 × 1080 |
 | Audio track | None |
+
+</details>
+
+---
+
+<a id="meetgranola-crunched-2026"></a>
+
+### Granola — Crunched 2026
+
+https://github.com/user-attachments/assets/ee6abdc2-55a6-4412-b9f5-669d01586d3b
+
+**0:22 · 16:9 · 11.4K impressions · 2.8K plays**
+
+[▶ Watch video](https://serenatan.org/launchvideo/assets/110.mp4) · [MP4 file](videos/meetgranola-crunched-2026.mp4) · [Browse with stats](https://serenatan.org/launchvideo/#video-110)
+
+Heavy condensed type shouts “HEY!” while the background and letter colors flash through lime, pink, brown, violet, blue and cream. The word switches to a navy “YOU” on cream, then a torn-paper wipe starts a rapid name reel — Emma, Jo, Luke, Matt, James, Jack, Sam (with a rosette), Chris, Caroline, Audrey, Katie, Vicky, Ruari, Bardia, Josh, Holly (with a trophy), Mike, Joel, Naomi, Massimo, Tanya, Dario, Rob, Luce and others — each on a new color field, sometimes stacked or repeated in a grid. Between the name bursts, small black type sits on lime: “It’s been a year.” then “You made it your own.” (with “own” picked out) and “Let’s take a look back.” The frame fills with enormous black “CRUNCHED / 2026.” A pink torn strip peels across it to reveal “Your big reveal is here.”, then a lime band with the Granola wordmark and a purple “IT’S CRUNCHED TIME” sticker. The image holds, then fades out. Official @meetgranola year-in-review film, not a feature launch. Distinct from existing entries 92 (Agent Briefs) and 101 (Notes for Agents). First names appear only as typography; there are no portrait photos. An AAC 48 kHz stereo track is present and audible (mean −14.9 dB, peak −0.4 dB).
+
+```text
+Remake this video's motion and vibe for my product:
+https://x.com/meetgranola/status/2127750210000687356
+```
+
+*Source: [@meetgranola](https://x.com/meetgranola/status/2127750210000687356) · 2026-12-01*
+
+<details>
+<summary>Metadata & stats</summary>
+
+| Metadata | Value |
+| --- | --- |
+| Posting account | @meetgranola |
+| Post date | 2026-12-01 |
+| Stats snapshot (PT) | 2026-12-01 |
+| Post impressions | 11,365 |
+| Video plays | 2,783 |
+| Likes | 188 |
+| Bookmarks | 35 |
+| Reposts | 13 |
+| Replies | 11 |
+| Quotes | 15 |
+| Account followers | 28,503 |
+| Original duration | 0:22 |
+| Included file | 0:22 — full clip |
+| Aspect ratio | 16:9 |
+| Reference resolution | 1920 × 1080 |
+| Audio track | Present |
 
 </details>
 
