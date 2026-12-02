@@ -106,6 +106,13 @@
       "impressions": 101923048,
       "plays": 11819823,
       "catalogHash": "174f953b7e4e073ce5dbe9b10fcfb21b1323c2d503b0136a48f41dcf8e2c6e54"
+    },
+    {
+      "date": "2026-12-02",
+      "videos": 104,
+      "impressions": 101933270,
+      "plays": 11823787,
+      "catalogHash": "06a68883adc45a42c59f34669c00a3a71b6924192addf9f095e1cf96b683134e"
     }
   ],
   "observations": [
@@ -116,9 +123,15 @@
       "sourceRevision": "a6d4d042406e1c44d5ad43d9d7a29206d8ae52a4"
     },
     {
-      "recordedAt": "2026-12-01T22:10:12.252024+00:00",
+      "recordedAt": "2026-12-01T22:10:54+00:00",
       "videos": 103,
-      "impressions": 101923048
+      "impressions": 101923048,
+      "sourceRevision": "c7646862e1b28aff60f4736a2c41cc0ffb76e1af"
+    },
+    {
+      "recordedAt": "2026-12-02T21:49:59.851356+00:00",
+      "videos": 104,
+      "impressions": 101933270
     }
   ]
 }

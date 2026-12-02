@@ -7,14 +7,14 @@ An awesome collection of AI-clonable launch videos.
 ![Launch video collection](assets/collection.png)
 
 [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
-[![References](https://img.shields.io/badge/video_references-103-black)](#table-of-contents)
+[![References](https://img.shields.io/badge/video_references-104-black)](#table-of-contents)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 > A visual collection of launch videos worth studying — with playable MP4s, performance data, and copyable prompts to borrow their motion and vibe for your product with AI.
 
 For founders, designers, and builders making their next product launch. Browse a style, watch a reference, then copy the prompt and make it yours.
 
-**Every entry includes an inline video player, the video file, a remake prompt, and credit to the original creator.** The [live site](https://serenatan.org/launchvideo/) plays videos directly in the cards; all 103 high-resolution reference files are also included in [videos/](videos/).
+**Every entry includes an inline video player, the video file, a remake prompt, and credit to the original creator.** The [live site](https://serenatan.org/launchvideo/) plays videos directly in the cards; all 104 high-resolution reference files are also included in [videos/](videos/).
 
 Inspired by the visual + copyable-prompt format of [Awesome NotebookLM Templates](https://github.com/serenakeyitan/awesome-notebookLM-prompts).
 
@@ -119,6 +119,7 @@ The connector reads the current published library and workflow on every call. Ne
 - [Contra Labs — Frontier Design Benchmark](#contraben-contra-labs-design-benchmark)
 - [Filippo Carnevale — Everyone Can Build a Product](#filippocarnvl-everyone-can-build-a-product)
 - [Granola — Crunched 2026](#meetgranola-crunched-2026)
+- [Pinterest — Pin Your Interests](#drew0x27-pinterest-pin-your-interests)
 
 ### [E. Dark, Gradient & Mixed Media](#dark-gradient-mixed-media)
 
@@ -3681,6 +3682,51 @@ https://x.com/meetgranola/status/2127750210000687356
 | Included file | 0:22 — full clip |
 | Aspect ratio | 16:9 |
 | Reference resolution | 1920 × 1080 |
+| Audio track | Present |
+
+</details>
+
+---
+
+<a id="drew0x27-pinterest-pin-your-interests"></a>
+
+### Pinterest — Pin Your Interests
+
+https://github.com/user-attachments/assets/a6ea9d7b-d3e5-4800-8104-0c7ebc4ad2a7
+
+**0:34 · 16:9 · 10.2K impressions · 4.0K plays**
+
+[▶ Watch video](https://serenatan.org/launchvideo/assets/111.mp4) · [MP4 file](videos/drew0x27-pinterest-pin-your-interests.mp4) · [Browse with stats](https://serenatan.org/launchvideo/#video-111)
+
+Opens on a dim interior and a window to the sky, with “Inspiration” set in a rounded search-pill whose last letters smear in cyan, magenta and green. The word then sits over a floating collage — a figure reaching from a train window, a fisheye tennis court, a person falling against clouds — before cutting to “Idea” / “Ideas” on black, ringed by dashed organic frames: a car on fire, a running silhouette, and two hat-wearers at a café table. A soft pink field brings the line “And Everything In Between,” which wipes into a four-up pink grid whose center cell holds a glossy red pushpin; the pin turns as a cropped portrait and a painterly still slide through neighboring cells. Giant black “Pin” type fills a white frame, then a red rounded pill reads “Interest,” orbited by small boxed labels (photography, sport, animation, design). The pill completes as “Pinterest,” with more category words around it (UI, fashion, sketch, color, art, interiors). Those labels become rounded photo tiles — design, animation, art, fashion, sport, photography — around the red wordmark, then a pink wash leaves the Pinterest app icon alone. A live-action studio plate shows a young man in a football shirt on a low sofa, one foot on a skateboard, shoes and an open suitcase of clothes around him, as a pink search bar types “Streetwear photography ideas.” The bar lifts into a white Pinterest-style masonry grid (home, boards, create, notifications and messages in a left rail) filled with fashion stills. A pin-detail card of a woman in clear glasses shows a heart, a comment bubble, an overflow menu, a red Save button and an “Add a comment” field. The chrome then fills the frame as a home icon, overflow dots, a pushpin and a red “Pin” control, then a plus tile. A red “Create” pill is ringed by grey icons (board, pushpin, envelope, scissors); the pills line up as “Create / Your / Diary / Of,” and dashed-border photo clusters assemble around a pink bar reading “BOARDS.” A muted still of a face sits behind a stacked list — DESIGN, FASHION, PHOTOGRAPHY, ART, CULTURE, REFERENCE — with one word highlighted in a pink capsule at a time. Closing cards read “Pin your interests,” then “Pin all your interests” with “all your” in a red box, then the red Pinterest app icon and wordmark on white. Motion-design piece by @Drew0x27 (DRU), not an official @Pinterest post. Includes live-action footage of a person and many photographs of people. An AAC 48 kHz stereo track is present and loud (mean −11.9 dB, peak 0.0 dB); the author noted doing the sound effects.
+
+```text
+Remake this video's motion and vibe for my product:
+https://x.com/Drew0x27/status/2127725073520120134
+```
+
+*Source: [@Drew0x27](https://x.com/Drew0x27/status/2127725073520120134) · 2026-12-01*
+
+<details>
+<summary>Metadata & stats</summary>
+
+| Metadata | Value |
+| --- | --- |
+| Posting account | @Drew0x27 |
+| Post date | 2026-12-01 |
+| Stats snapshot (PT) | 2026-12-02 |
+| Post impressions | 10,222 |
+| Video plays | 3,964 |
+| Likes | 348 |
+| Bookmarks | 243 |
+| Reposts | 14 |
+| Replies | 45 |
+| Quotes | 0 |
+| Account followers | 354 |
+| Original duration | 0:34 |
+| Included file | 0:34 — full clip |
+| Aspect ratio | 16:9 |
+| Reference resolution | 1280 × 720 |
 | Audio track | Present |
 
 </details>
