@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="844" viewBox="0 0 390 844">
+  <rect width="390" height="844" fill="#f4f4f4"/>
+  <rect x="8" y="8" width="374" height="828" rx="24" fill="none" stroke="#aaa"/>
+  <g fill="#d0d0d0">
+    <rect x="24" y="183" width="342" height="47" rx="12"/>
+    <rect x="24" y="261" width="342" height="119" rx="12"/>
+    <rect x="24" y="398" width="342" height="119" rx="12"/>
+    <rect x="24" y="535" width="342" height="119" rx="12"/>
+  </g>
+  <g font-family="monospace" text-anchor="middle" fill="#363636">
+    <text x="195" y="83" font-size="22">PLACEHOLDER</text>
+    <text x="195" y="116" font-size="17">Notebook</text>
+  </g>
+  <rect x="128" y="804" width="134" height="5" rx="2.5" fill="#aaa"/>
+</svg>

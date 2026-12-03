@@ -24,7 +24,7 @@ export async function readBounded(response, limit) {
 
 // Raw branch URLs can stay stale despite cache-busting queries. Resolve the
 // revalidated Git ref, then read all files at the same immutable commit.
-export async function loadArchive(fetcher = fetch) {
+export async function resolvePublishedSource(fetcher = fetch) {
   const options = () => ({
       headers: {'User-Agent':'LaunchArchiveAgent/1.0', 'Cache-Control':'no-cache'},
       cache: 'no-store', signal: AbortSignal.timeout(12000)
@@ -32,8 +32,14 @@ export async function loadArchive(fetcher = fetch) {
   const refs = await readBounded(await fetcher(`https://github.com/${REPO}.git/info/refs?service=git-upload-pack`,options()),128 * 1024);
   const sourceRevision = refs.match(/([0-9a-f]{40}) refs\/heads\/main(?:\0|\n)/)?.[1];
   if (!sourceRevision) throw new Error('Published main revision unavailable');
+  const fetchFile = path => fetcher(`https://raw.githubusercontent.com/${REPO}/${sourceRevision}/${path}`, options());
+  return {sourceRevision, fetchFile};
+}
+
+export async function loadArchive(fetcher = fetch) {
+  const {sourceRevision, fetchFile} = await resolvePublishedSource(fetcher);
   const texts = await Promise.all(Object.entries(SOURCE_PATHS).map(async ([key, path]) => {
-    const response = await fetcher(`https://raw.githubusercontent.com/${REPO}/${sourceRevision}/${path}`, options());
+    const response = await fetchFile(path);
     return [key, await readBounded(response, key === 'catalog' ? 4 * 1024 * 1024 : 65536)];
   }));
   const raw = Object.fromEntries(texts);

@@ -49,3 +49,37 @@ test('a video missing from R2 falls back to the asset copy',async()=>{
  const env={MEDIA:{async head(){return null;},async get(){return null;}},ASSETS:{async fetch(){return new Response(new Uint8Array(100),{headers:{'Content-Length':'100','Content-Type':'video/mp4'}});}}};
  const r=await worker.fetch(new Request('https://serenatan.org/launchvideo/assets/34.mp4',{headers:{Range:'bytes=0-9'}}),env);assert.equal(r.status,206);assert.equal(r.headers.get('Content-Range'),'bytes 0-9/100');
 });
+
+test('UI directories fetch their prefixed index assets and preserve queries and request headers',async()=>{
+ const seen=[];
+ const env={ASSETS:{async fetch(req){seen.push([req.url,req.method,req.headers.get('If-None-Match')]);return new Response(null,{status:200});}}};
+ const base='https://serenatan.org/launchvideo/ui/';
+ const routes=['','notes/','notes/welcome/'];
+ for(const route of routes){
+  const response=await worker.fetch(new Request(base+route+'?stage=build',{method:'HEAD',headers:{'If-None-Match':'"existing"'}}),env);
+  assert.equal(response.status,200);
+ }
+ assert.deepEqual(seen,routes.map(route=>[base+route+'index.html?stage=build','HEAD','"existing"']));
+});
+
+test('UI routes without a slash redirect permanently and preserve queries',async()=>{
+ const env={ASSETS:{fetch(){throw Error('Redirect must happen before asset fetch');}}};
+ for(const path of ['/ui','/ui/notes','/ui/notes/welcome']){
+  const base='https://serenatan.org/launchvideo'+path;
+  const response=await worker.fetch(new Request(base+'?q=first+run'),env);
+  assert.equal(response.status,308);
+  assert.equal(response.headers.get('Location'),base+'/?q=first+run');
+ }
+});
+
+test('UI image and sitemap URLs fetch the original asset paths',async()=>{
+ const seen=[];
+ const env={ASSETS:{async fetch(req){seen.push(req.url);return new Response('asset');}}};
+ const base='https://serenatan.org/launchvideo/ui/';
+ const routes=['img/notes/welcome.svg','sitemap.xml'];
+ for(const route of routes){
+  const response=await worker.fetch(new Request(base+route),env);
+  assert.equal(await response.text(),'asset');
+ }
+ assert.deepEqual(seen,routes.map(route=>base+route));
+});

@@ -1,0 +1,119 @@
+{
+  "version": 1,
+  "apps": [
+    {
+      "id": "placeholder-notes",
+      "name": "Placeholder — Notes App",
+      "platform": "ios",
+      "category": "Productivity",
+      "stage": "build",
+      "status": "draft",
+      "screens": [
+        {
+          "id": "welcome",
+          "title": "Welcome",
+          "pattern": "onboarding",
+          "image": "assets/ui/placeholder-notes/welcome.svg",
+          "tags": [
+            "wireframe",
+            "mobile"
+          ],
+          "width": 390,
+          "height": 844
+        },
+        {
+          "id": "notebook",
+          "title": "Notebook",
+          "pattern": "feed",
+          "image": "assets/ui/placeholder-notes/notebook.svg",
+          "tags": [
+            "wireframe",
+            "mobile"
+          ],
+          "width": 390,
+          "height": 844
+        },
+        {
+          "id": "upgrade",
+          "title": "Upgrade",
+          "pattern": "paywall",
+          "image": "assets/ui/placeholder-notes/upgrade.svg",
+          "tags": [
+            "wireframe",
+            "mobile"
+          ],
+          "width": 390,
+          "height": 844
+        }
+      ],
+      "flows": [
+        {
+          "id": "first-run",
+          "title": "Set up the notebook",
+          "screenIds": [
+            "welcome",
+            "notebook",
+            "upgrade"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "placeholder-chat",
+      "name": "Placeholder — Chat App",
+      "platform": "android",
+      "category": "Communication",
+      "stage": "launch",
+      "status": "draft",
+      "screens": [
+        {
+          "id": "inbox",
+          "title": "Inbox",
+          "pattern": "feed",
+          "image": "assets/ui/placeholder-chat/inbox.svg",
+          "tags": [
+            "wireframe",
+            "mobile"
+          ],
+          "width": 390,
+          "height": 844
+        },
+        {
+          "id": "conversation",
+          "title": "Conversation",
+          "pattern": "chat",
+          "image": "assets/ui/placeholder-chat/conversation.svg",
+          "tags": [
+            "wireframe",
+            "mobile"
+          ],
+          "width": 390,
+          "height": 844
+        },
+        {
+          "id": "preferences",
+          "title": "Preferences",
+          "pattern": "settings",
+          "image": "assets/ui/placeholder-chat/preferences.svg",
+          "tags": [
+            "wireframe",
+            "mobile"
+          ],
+          "width": 390,
+          "height": 844
+        }
+      ],
+      "flows": [
+        {
+          "id": "first-run",
+          "title": "Open a conversation",
+          "screenIds": [
+            "inbox",
+            "conversation",
+            "preferences"
+          ]
+        }
+      ]
+    }
+  ]
+}

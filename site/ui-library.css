@@ -1,0 +1,45 @@
+.ui-library { overflow-wrap: anywhere; }
+.ui-intro { padding-top: 44px; }
+.ui-breadcrumbs { margin-bottom: 20px; font-size: 12px; }
+.ui-library .section-heading { justify-content: flex-start; gap: 12px; }
+.ui-filters { grid-template-columns: minmax(0, 1fr) repeat(3, minmax(0, 160px)); }
+.ui-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px 20px; }
+.ui-card-link { display: block; text-decoration: none; }
+.ui-card-link:hover h3, .ui-flow a:hover span { text-decoration: underline; }
+.ui-card img, .ui-flow img, .ui-screen img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  background: var(--wash);
+  border: 1px solid var(--line);
+}
+.ui-card img, .ui-flow img { width: 100%; }
+.ui-card h3 { margin-top: 10px; font-size: 15px; }
+.ui-byline, .ui-disclaimer { color: var(--muted); font-size: 12px; }
+.ui-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.ui-chip, .ui-draft { padding: 2px 6px; background: var(--wash); font-size: 11px; }
+.ui-draft { display: inline-block; margin-top: 8px; border: 1px solid var(--line); }
+.ui-disclaimer { margin-top: 12px; }
+.ui-app-list { margin: 0; padding: 0; list-style: none; }
+.ui-app-list li { border-top: 1px solid var(--line); padding: 10px 0; }
+.ui-app-list .ui-byline { margin-inline-start: 4px; }
+.ui-flow {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 120px), 1fr));
+  gap: 16px 24px;
+  margin: 12px 0 24px;
+  padding-inline-start: 20px;
+}
+.ui-flow a { display: block; max-width: 145px; text-decoration: none; }
+.ui-flow a span { display: block; margin-top: 6px; }
+.ui-screen img { width: auto; max-height: 80vh; object-fit: contain; }
+.ui-screen-nav { display: flex; flex-wrap: wrap; gap: 10px 24px; margin-top: 20px; }
+.ui-library .footer { margin-top: 40px; border-top: 1px solid var(--line); }
+@media (max-width: 900px) {
+  .ui-filters { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .ui-intro { padding-top: 28px; }
+  .ui-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 12px; }
+  .ui-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

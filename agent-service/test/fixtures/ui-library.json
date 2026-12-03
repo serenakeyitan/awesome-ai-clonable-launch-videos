@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "apps": [
+    {
+      "id": "atlas",
+      "name": "Atlas Planner",
+      "platform": "iOS",
+      "category": "productivity",
+      "stage": "onboarding",
+      "status": "published",
+      "screens": [
+        {"id":"welcome","title":"Welcome","pattern":"onboarding","image":"/screens/atlas-welcome.png","tags":["signup"]},
+        {"id":"workspace","title":"Choose a workspace","pattern":"selection","image":"/screens/atlas-workspace.png","tags":["setup"]}
+      ],
+      "flows": [{"id":"first-run","title":"First run","screenIds":["welcome","workspace"]}]
+    },
+    {
+      "id": "orbit",
+      "name": "Orbit Store",
+      "platform": "web",
+      "category": "commerce",
+      "stage": "checkout",
+      "status": "published",
+      "screens": [{"id":"shipping","title":"Shipping address","pattern":"form","image":"/screens/orbit-shipping.png","tags":["checkout"]}],
+      "flows": []
+    },
+    {
+      "id": "draft-atlas",
+      "name": "Atlas Draft",
+      "platform": "iOS",
+      "category": "productivity",
+      "stage": "onboarding",
+      "status": "draft",
+      "screens": [{"id":"private","title":"Draft welcome","pattern":"onboarding","image":"/screens/draft.png","tags":["signup"]}],
+      "flows": []
+    }
+  ]
+}

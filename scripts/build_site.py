@@ -7,6 +7,7 @@ import os
 import re
 from urllib.parse import urlparse, unquote
 from build_daily_stats import update_daily_stats
+from build_ui_library import build_ui_library
 from site_summary import render_summary
 from verify_site import verify_site, verify_runtime_assets
 from site_llms import render_llms
@@ -17,7 +18,9 @@ parser = argparse.ArgumentParser(description=__doc__)
 # asset layer can answer /launchvideo/videos.json etc. without invoking the
 # Worker (static asset requests are free and don't count toward Worker quota).
 parser.add_argument('--output', type=Path, default=ROOT / 'site-public' / 'launchvideo')
-OUT = parser.parse_args().output.resolve()
+parser.add_argument('--include-drafts', action='store_true', help='Include UI library drafts in local previews')
+args = parser.parse_args()
+OUT = args.output.resolve()
 OUT.mkdir(parents=True, exist_ok=True)
 shutil.copy2(update_daily_stats(), OUT / 'daily-stats.json')
 for source in (ROOT / 'site').iterdir():
@@ -25,6 +28,7 @@ for source in (ROOT / 'site').iterdir():
         shutil.copy2(source, OUT / source.name)
     elif source.is_dir():
         shutil.copytree(source, OUT / source.name, dirs_exist_ok=True)
+build_ui_library(ROOT, OUT, include_drafts=args.include_drafts)
 # _headers only applies at the deploy root, with paths that include the prefix.
 headers = (OUT / '_headers').read_text()
 (OUT / '_headers').unlink()

@@ -139,11 +139,20 @@ export default {
     assetUrl.pathname = url.pathname.slice(BASE_PATH.length);
     if (assetUrl.pathname === '/') assetUrl.pathname = '/index.html';
 
+    if (assetUrl.pathname === '/ui' || assetUrl.pathname.startsWith('/ui/')) {
+      if (assetUrl.pathname.endsWith('/')) {
+        url.pathname += 'index.html';
+      } else if (!assetUrl.pathname.split('/').at(-1)?.includes('.')) {
+        url.pathname += '/';
+        return Response.redirect(url.toString(), 308);
+      }
+    }
+
     const frontend = FRONTEND_PAGES[assetUrl.pathname];
     if (frontend && ['GET','HEAD'].includes(request.method)) return frontendResponse(request,frontend);
 
-    // Only HTML and MP4s reach the Worker (see run_worker_first); MP4s need it
-    // because the asset layer ignores Range. Assets live under /launchvideo/.
+    // MP4s reach the Worker because the asset layer ignores Range.
+    // Assets live under /launchvideo/.
     try {
       if (env.MEDIA && Object.hasOwn(SIZES, assetUrl.pathname) && ['GET','HEAD'].includes(request.method)) {
         const media = await mediaResponse(request, env.MEDIA, assetUrl.pathname.slice(1));
