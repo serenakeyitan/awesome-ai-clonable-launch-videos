@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Animation Library — Serena Launch</title>
+  <link rel="icon" href="/launchvideo/favicon-32.png?v=popcorn-1" type="image/png" sizes="32x32">
+  <link rel="icon" href="/launchvideo/favicon.svg?v=popcorn-1" type="image/svg+xml">
+  <link rel="stylesheet" href="/launchvideo/style.css">
+  <link rel="stylesheet" href="/shared/site-header.css">
+  <script src="/shared/site-header.js" defer></script>
+  <script src="/launchvideo/animations.js" defer></script>
+  <style>
+    .animation-library { margin:48px 0 80px; }
+    .animation-library h1 { font-size:clamp(30px,5vw,48px); line-height:1.2; margin:0 0 16px; }
+    .animation-library a { text-decoration:underline; text-underline-offset:3px; }
+    .animation-filters { display:flex; flex-wrap:wrap; gap:12px 24px; margin:24px 0; }
+    .animation-filters select { font:inherit; color:inherit; background:var(--paper); padding:6px; }
+    .animation-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr)); gap:16px; }
+    .animation-card { border:1px solid var(--line,#aaa); padding:18px; }
+    .animation-card h2 { margin:0 0 12px; font-size:18px; }
+    .animation-card p { margin:6px 0; }
+    .animation-lock { display:inline-block; padding:2px 8px; border:1px solid currentColor; }
+  </style>
+</head>
+<body>
+  <header class="masthead site-header" data-site-header data-site-page="launch-videos"><div class="brand"><a class="logo" href="/">Serena Tan</a></div><nav class="meta" aria-label="Page navigation"><a href="/launchvideo/">Serena Launch ↗</a></nav></header>
+  <main class="document"><section class="animation-library">
+    <h1>Animation library</h1>
+    <p>Browse titles and deliverable formats. <a href="/launchvideo/pricing.html">See pricing</a>.</p>
+    <div class="animation-filters">
+      <label>Category <select id="category" disabled><option value="">All categories</option></select></label>
+      <label>Stage <select id="stage" disabled><option value="">All stages</option></select></label>
+    </div>
+    <p id="animation-status" role="status">Loading animations…</p>
+    <div id="animation-grid" class="animation-grid"></div>
+  </section></main>
+</body>
+</html>

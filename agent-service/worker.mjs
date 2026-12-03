@@ -7,8 +7,14 @@ import {authorizeMcp, protectedResourceMetadata, RESOURCE_METADATA_PATH} from '.
 import {captureEvent,captureMcpEvent,describeMcpRequest,observeMcpReplies,reportLaunchTask,measureMcpRequest,taskIdSchema} from './analytics.mjs';
 import {recordingRoutes,cleanupDeletedRecordings} from './recording.mjs';
 import {communityRoutes,cleanupCommunity,uploadSchema,createCommunityUpload,publishCommunityVideo} from './community.mjs';
+import * as creditBilling from './billing.mjs';
+import {BILLING_CONFIG} from './billing.mjs';
+import {animationId,loadAnimations,loadLibrary,publicAnimation,searchAnimations,searchUI} from './library.mjs';
+import {ANIMATION_ASSET_PATH,serveAnimationAsset,signAnimationAssets} from './animation-assets.mjs';
+import {handlePaymentWebhook} from './payments.mjs';
 
 const BASE = '/launchvideo';
+const PRICING_URL = 'https://serenatan.org/launchvideo/pricing.html';
 const CLAUDE_CONNECT_URL = 'https://claude.ai/customize/connectors?' + new URLSearchParams({modal:'add-custom-connector',connectorName:'Serena Launch',connectorUrl:'https://serenatan.org/launchvideo/mcp'});
 export const LIST_CACHE_HINTS = Object.freeze({
   'server/discover':{ttlMs:60*60*1000, cacheScope:'private'},
@@ -16,6 +22,7 @@ export const LIST_CACHE_HINTS = Object.freeze({
 });
 const annotations = {readOnlyHint:true, destructiveHint:false, idempotentHint:true, openWorldHint:true};
 const result = value => ({content:[{type:'text',text:JSON.stringify(value)}], structuredContent:value});
+const toolError = text => ({isError:true,content:[{type:'text',text}]});
 const task_id = taskIdSchema.optional().describe('For a creation task, reuse the ID returned by report_launch_task. Omit for browsing.');
 const guarded = (load, fn, tool, observe) => async args => {
   const started = Date.now();
@@ -34,25 +41,52 @@ const guarded = (load, fn, tool, observe) => async args => {
   }
 };
 
-export function createServer(load = loadArchive, observe, report, community = {}) {
-  const server = new McpServer({name:'launch-archive', title:'Serena Launch', version:'0.2.0'}, {
-    instructions:'Before each launch-video task, call get_launch_context and follow the workflow it returns.',
+export function createServer(load = loadArchive, observe, report, community = {}, {
+  env = {}, identity, rpcRequestId, billing = creditBilling, loadLibrary:loadCollection = loadLibrary
+} = {}) {
+  const server = new McpServer({name:'launch-archive', title:'Serena Launch', version:'0.3.0'}, {
+    instructions:'Before each launch-video task, call get_launch_context and follow the workflow it returns. Use search_ui for UI screens and search_animations or get_animation for the paid animation library.',
     // Without hints the SDK stamps ttlMs:0 ("immediately stale") on 2026-era
     // discover and tools/list results, so clients such as claude.ai re-run
     // server/discover + tools/list before every use. Both only change on deploy.
     cacheHints:LIST_CACHE_HINTS
   });
+  const register = (name,config,handler) => {
+    if (!identity?.userId || !BILLING_CONFIG.TOOL_COSTS[name]) return server.registerTool(name,config,handler);
+    const userId = identity.userId;
+    return server.registerTool(name,config,async args => {
+      let usage, reply;
+      try {
+        usage = await billing.chargeCall(env,userId,name,{rpcRequestId});
+      } catch {
+        return toolError('Credit accounting is temporarily unavailable. Try again later.');
+      }
+      if (usage.reason === 'insufficient_credits') {
+        return toolError(`You are out of credits for this call. Remaining credits: ${usage.remaining.free} free, ${usage.remaining.paid} paid. Pricing: ${PRICING_URL}`);
+      }
+      try { reply = await handler(args); }
+      catch { reply = toolError('The tool is temporarily unavailable. Try again later.'); }
+      if (reply.isError && usage.charged) {
+        try { await billing.refundCall(env,userId,usage); }
+        catch {
+          console.error(JSON.stringify({event:'credit_refund_failed',usage_id:usage.id}));
+          return toolError('The tool failed and the credit refund could not be confirmed.');
+        }
+      }
+      return reply;
+    });
+  };
   server.registerTool('get_launch_context', {
     title:'Browse current launch-video collection',
     description:'Start here for product launch, demo, teaser or feature-announcement videos and motion-design inspiration. Get the live collection, workflow and searchable styles.',
     inputSchema:z.object({task_id}), annotations:{...annotations,title:'Browse current launch-video collection'}
   }, guarded(load, archive => context(archive),'get_launch_context',observe));
-  server.registerTool('search_launch_videos', {
+  register('search_launch_videos', {
     title:'Search launch-video references',
     description:'Find real launch, demo and teaser references by brand, product, pacing, transitions or animation style. Returns playable videos, Serena Launch preview links and notes. Keyword order is not a product-fit recommendation; no popularity ranking or metrics.',
     inputSchema:z.object({query:z.string().max(300).optional(), style:z.string().max(100).optional(), category:z.string().max(100).optional(), ratio:z.string().max(30).optional(), sort:z.enum(['relevance','newest']).optional(), limit:z.number().int().min(1).max(12).optional(), task_id}), annotations:{...annotations,title:'Search launch-video references'}
   }, guarded(load, (archive,args) => ({...context(archive), ...search(archive,args)}),'search_launch_videos',observe));
-  server.registerTool('get_launch_video', {
+  register('get_launch_video', {
     title:'Get launch-video reference details',
     description:'Get a reference by ID, slug or X/Twitter URL: MP4, descriptive metadata, notes and clone prompt. Catalog references only; no popularity metrics or legacy scores.',
     inputSchema:z.object({reference:z.string().min(1).max(500), task_id}), annotations:{...annotations,title:'Get launch-video reference details'}
@@ -89,6 +123,49 @@ export function createServer(load = loadArchive, observe, report, community = {}
     description:'Finish the already-consented Community post after uploading actual MP4 and cover bytes. Returns the public share URL. Do not ask the user for a second approval. Authors can edit, replace or delete their upload on the Community tab.',
     inputSchema:z.object({upload_id:z.uuid()}),annotations:{title:'Publish the uploaded final video',readOnlyHint:false,destructiveHint:false,idempotentHint:true,openWorldHint:true}
   },publishTool(community.publish));
+  const libraryTool = fn => async args => {
+    try { return result(await fn(await loadCollection(),args)); }
+    catch { return toolError('The library is temporarily unavailable. Try again later.'); }
+  };
+  const query = z.string().max(300).optional();
+  const facet = z.string().max(120).optional();
+  const limit = z.number().int().min(1).max(24).optional();
+  register('search_ui',{
+    title:'Search UI screens',
+    description:'Find published UI screens by platform, category, pattern or stage. Results include screen images.',
+    inputSchema:z.object({query,platform:facet,category:facet,pattern:facet,stage:facet,limit}),
+    annotations:{...annotations,title:'Search UI screens'}
+  },libraryTool((library,args) => searchUI(library.ui,args)));
+  register('search_animations',{
+    title:'Search paid animations',
+    description:'Find animation titles, tags, durations and deliverable formats. Search results contain metadata only.',
+    inputSchema:z.object({query,category:facet,stage:facet,tag:facet,limit}),
+    annotations:{...annotations,title:'Search paid animations'}
+  },libraryTool((library,args) => searchAnimations(library.animations,args)));
+  register('get_animation',{
+    title:'Get animation details',
+    description:'Get animation metadata and time-limited download links when your account has access.',
+    inputSchema:z.object({id:animationId}),
+    annotations:{...annotations,title:'Get animation details'}
+  },libraryTool(async (library,{id}) => {
+    const animation = library.animations.animations.find(item => item.id === id);
+    if (!animation) return {found:false,assets:[]};
+    const metadata = publicAnimation(animation);
+    const userId = identity?.userId;
+    if (!userId || !await billing.hasAnimationAccess(env,userId,id)) {
+      return {found:true,...metadata,assets:[],message:'Purchase animation access to download deliverables.',pricing_url:PRICING_URL};
+    }
+    return {found:true,...metadata,locked:false,assets:await signAnimationAssets(env,userId,animation)};
+  }));
+  server.registerTool('get_credit_balance',{
+    title:'Get credit balance',
+    description:'Check your remaining free and paid MCP credits and the current UTC billing period.',
+    inputSchema:z.object({}),
+    annotations:{...annotations,title:'Get credit balance'}
+  },async () => {
+    try { return result(await billing.getBalance(env,identity?.userId)); }
+    catch { return toolError('Credit accounting is temporarily unavailable. Try again later.'); }
+  });
   return server;
 }
 
@@ -178,7 +255,7 @@ async function handleRequest(request,env,ctx,observeIdentity=()=>{}) {
             return createCommunityUpload(env,identity,args);
           },
           publish:async args=>{const published=await publishCommunityVideo(env,identity,args.upload_id);ctx.waitUntil(captureEvent(env,identity,published.replaced?'community_video_replaced':'community_post_published',{post_id:published.post.id,kind:published.post.kind,task_id:published.task_id,reference_ids:published.post.reference_ids.join(',')},undefined,{isTest,uuid:args.upload_id}));return published;}
-        });
+        },{env,identity,rpcRequestId:rpc.traceId ?? (env.BILLING_ENABLED === 'true' && identity ? crypto.randomUUID() : undefined)});
         if (!rpc.traceId) return server;
         return observeMcpReplies(server,rpc,event => {
           ctx.waitUntil(captureEvent(env,identity,'mcp_rpc_completed',{
@@ -189,16 +266,32 @@ async function handleRequest(request,env,ctx,observeIdentity=()=>{}) {
       return mcp(request,env,ctx);
     }
     if (request.method === 'OPTIONS') return new Response(null,{status:204,headers:{'Access-Control-Allow-Origin':'*','Access-Control-Allow-Methods':'GET, HEAD, OPTIONS','Access-Control-Allow-Headers':'Authorization, Content-Type'}});
+    if (path === `${BASE}/agent/billing/webhook` && request.method === 'POST') return handlePaymentWebhook(request,env);
     if (!['GET','HEAD'].includes(request.method)) return response({error:'Method not allowed'},'application/json',405);
+    if (path.startsWith(ANIMATION_ASSET_PATH)) return serveAnimationAsset(request,env);
+    if (path === `${BASE}/agent/animations.json`) {
+      try {
+        const {version,animations} = await loadAnimations();
+        const data = response({version,animations:animations.map(publicAnimation)});
+        return request.method === 'HEAD' ? new Response(null,data) : data;
+      } catch { return response({error:'Current published animation library unavailable.'},'application/json',503); }
+    }
     if (path === `${BASE}/agent/connect/claude`) return new Response(null,{status:302,headers:{Location:CLAUDE_CONNECT_URL,'Cache-Control':'no-store','Access-Control-Allow-Origin':'*'}});
     if (path === `${BASE}/agent` || path === `${BASE}/agent/`) return Response.redirect('https://serenatan.org/launchvideo/#connect',302);
     if (path === `${BASE}/agent/SKILL.md`) return skillResponse(request);
-    const endpoints = [`${BASE}/agent/manifest.json`,`${BASE}/agent/catalog.json`,`${BASE}/agent/workflow.md`];
+    const balancePath = `${BASE}/agent/billing/balance`;
+    const endpoints = [`${BASE}/agent/manifest.json`,`${BASE}/agent/catalog.json`,`${BASE}/agent/workflow.md`,balancePath];
     if (!endpoints.includes(path)) return response({error:'Not found'},'application/json',404);
     const auth = await authorizeMcp(request, env);
     if (auth.response) return auth.response;
     const limited = await guardAccount(auth.identity, env);
     if (limited) return limited;
+    if (path === balancePath) {
+      try {
+        const data = response(await creditBilling.getBalance(env,auth.identity?.userId));
+        return request.method === 'HEAD' ? new Response(null,data) : data;
+      } catch { return response({error:'Credit accounting is temporarily unavailable.'},'application/json',503); }
+    }
     try {
       const archive = await loadArchive();
       let data;

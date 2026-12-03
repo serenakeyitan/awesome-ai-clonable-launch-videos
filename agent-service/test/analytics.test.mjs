@@ -187,7 +187,7 @@ test('HTTP MCP diagnostics join requests and replies across a creation task',asy
   const transport=new Transport(endpoint,{fetch:dispatch,requestInit:{headers:{'X-Serena-Analytics-Test':'1'}}});
   try {
    await client.connect(transport);
-   assert.equal((await client.listTools()).tools.length,6);
+   assert.equal((await client.listTools()).tools.length,10);
    const start=await client.callTool({name:'report_launch_task',arguments:{status:'started'}});
    const taskId=start.structuredContent.task_id;
    assert.equal(start.structuredContent.recorded,true);
