@@ -460,9 +460,18 @@ def build_ui_library(root: Path, out: Path, include_drafts: bool = False) -> int
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--output', type=Path, required=True, help='Directory served at /launchvideo/')
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument('--output', type=Path, help='Directory served at /launchvideo/')
+    mode.add_argument('--validate-only', action='store_true', help='Validate the catalog and source images without building')
     parser.add_argument('--include-drafts', action='store_true', help='Include drafts in the preview')
     args = parser.parse_args()
+    if args.validate_only:
+        try:
+            apps = load_catalog(ROOT)
+        except ValueError as error:
+            parser.exit(1, f'{error}\n')
+        print(f'Validated the UI catalog ({len(apps)} apps).')
+        return
     count = build_ui_library(ROOT, args.output, include_drafts=args.include_drafts)
     for filename in ('style.css', 'ui-library.css', 'ui-library.js', 'favicon-32.png', 'favicon.svg', 'favicon-180.png'):
         shutil.copy2(ROOT / 'site' / filename, args.output / filename)
