@@ -3,6 +3,7 @@ import argparse
 import json
 import re
 from html.parser import HTMLParser
+from itertools import chain
 from pathlib import Path
 from urllib.parse import urlparse, unquote
 
@@ -68,7 +69,7 @@ def verify_runtime_assets(directory):
             raise ValueError('Asset path leaves gallery deployment')
         return target
 
-    for html in root.glob('*.html'):
+    for html in chain(root.glob('*.html'), root.glob('ui/**/*.html')):
         page = PageAssets()
         page.feed(html.read_text())
         queue.extend((ref, html.parent) for ref in page.paths)
