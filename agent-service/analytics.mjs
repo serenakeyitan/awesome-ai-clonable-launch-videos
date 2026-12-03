@@ -16,7 +16,8 @@ export async function captureEvent(env, identity, name, event, fetcher = fetch, 
 export const captureMcpEvent=(env,identity,event,fetcher,options)=>captureEvent(env,identity,'mcp_tool_completed',event,fetcher,options);
 
 const rpcMethods = new Set(['initialize','server/discover','tools/list','tools/call','notifications/initialized','ping','resources/list','prompts/list','subscriptions/listen','resources/templates/list','resources/read','prompts/get','notifications/cancelled']);
-const toolNames = new Set(['get_launch_context','search_launch_videos','get_launch_video','report_launch_task','create_community_upload','publish_community_video']);
+const toolNames = new Set(['get_launch_context','search_launch_videos','get_launch_video','report_launch_task','create_community_upload','publish_community_video',
+  'search_ui','search_animations','get_animation','get_credit_balance']);
 export const taskIdSchema = z.uuid();
 
 export async function describeMcpRequest(request, trace) {

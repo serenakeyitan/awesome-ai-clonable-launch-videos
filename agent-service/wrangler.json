@@ -49,6 +49,7 @@
     }
   ],
   "vars": {
+    "BILLING_ENABLED": "false",
     "CLERK_AUTH_ENABLED": "true",
     "CLERK_ISSUER": "https://clerk.serenatan.org",
     "CLERK_PUBLISHABLE_KEY": "pk_live_Y2xlcmsuc2VyZW5hdGFuLm9yZyQ"
@@ -80,6 +81,10 @@
     {
       "binding": "COMMUNITY_MEDIA",
       "bucket_name": "serenatan-launchvideo-media"
+    },
+    {
+      "binding": "ANIMATION_ASSETS",
+      "bucket_name": "serenatan-launchvideo-animations"
     }
   ],
   "triggers": {

@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "animations": [
+    {
+      "id": "placeholder-logo-reveal",
+      "title": "[Placeholder] Logo Reveal",
+      "category": "logo",
+      "stage": "intro",
+      "tags": ["brand", "reveal"],
+      "duration_seconds": 3,
+      "deliverables": [{"type": "lottie", "format": "json", "file": "logo-reveal.json"}],
+      "locked": true,
+      "placeholder": true
+    },
+    {
+      "id": "placeholder-slide-transition",
+      "title": "[Placeholder] Slide Transition",
+      "category": "transition",
+      "stage": "feature",
+      "tags": ["slide", "cut"],
+      "duration_seconds": 1,
+      "deliverables": [{"type": "code", "format": "tsx", "file": "slide-transition.tsx"}],
+      "locked": true,
+      "placeholder": true
+    },
+    {
+      "id": "placeholder-text-emphasis",
+      "title": "[Placeholder] Text Emphasis",
+      "category": "text",
+      "stage": "cta",
+      "tags": ["type", "emphasis"],
+      "duration_seconds": 2,
+      "deliverables": [{"type": "rive", "format": "riv", "file": "text-emphasis.riv"}],
+      "locked": true,
+      "placeholder": true
+    },
+    {
+      "id": "placeholder-background-loop",
+      "title": "[Placeholder] Background Loop",
+      "category": "background",
+      "stage": "outro",
+      "tags": ["loop", "ambient"],
+      "duration_seconds": 6,
+      "deliverables": [{"type": "hd_export", "format": "mp4", "file": "background-loop.mp4"}],
+      "locked": true,
+      "placeholder": true
+    }
+  ]
+}

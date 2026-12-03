@@ -25,7 +25,7 @@ test('an existing MCP connection sees new videos, formats and workflow without r
   await client.connect(b);
   try {
     const toolsBefore = await client.listTools();
-    assert.equal(toolsBefore.tools.length,6);
+    assert.equal(toolsBefore.tools.length,10);
     for (const tool of toolsBefore.tools) {
       assert.equal(typeof tool.title,'string');
       assert.ok(tool.title.length > 0);
