@@ -10,6 +10,7 @@ from build_daily_stats import update_daily_stats
 from site_summary import render_summary
 from verify_site import verify_site, verify_runtime_assets
 from site_llms import render_llms
+from site_seo import page_url, write_seo_pages
 
 ROOT = Path(__file__).resolve().parent.parent
 parser = argparse.ArgumentParser(description=__doc__)
@@ -33,8 +34,10 @@ html = (OUT / 'index.html').read_text().replace('"assets/', '"https://serenatan.
 videos = json.loads((ROOT / 'data/videos.json').read_text())
 (OUT / 'index.html').write_text(render_summary(html, videos))
 (OUT / 'llms.txt').write_text(render_llms(videos))
+write_seo_pages(OUT, videos)
 for video in videos:
     video['video'] = video['watchUrl']
+    video['pageUrl'] = page_url(video)
     video['poster'] = 'https://raw.githubusercontent.com/serenakeyitan/awesome-ai-clonable-launch-videos/main/' + video['poster']
 (OUT / 'videos.json').write_text(json.dumps(videos, ensure_ascii=False) + '\n')
 # Media stays in the catalog repository. External canonical references are not
