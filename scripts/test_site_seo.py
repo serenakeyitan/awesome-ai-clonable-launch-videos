@@ -5,7 +5,7 @@ import re
 import tempfile
 from pathlib import Path
 from xml.etree import ElementTree
-from site_seo import page_path, page_url, render_page, render_sitemap, write_seo_pages
+from site_seo import markdown_url, page_path, page_url, render_markdown, render_page, render_sitemap, write_seo_pages
 
 ROOT = Path(__file__).resolve().parent.parent
 videos = json.loads((ROOT / 'data/videos.json').read_text())
@@ -22,6 +22,10 @@ for v in videos:
     video = next(n for n in graph if n['@type'] == 'VideoObject')
     for key in ('name', 'description', 'thumbnailUrl', 'uploadDate', 'contentUrl'):
         assert video.get(key), (v['id'], key)
+    md = render_markdown(v, videos)
+    assert md.startswith(f"# {v['title']} launch video"), v['id']
+    assert v['watchUrl'] in md and page_url(v) in md, v['id']
+    assert markdown_url(v) in page, v['id']
     desc = html.unescape(re.search(r'<meta name="description" content="([^"]*)"', page).group(1))
     assert 20 < len(desc) <= 160, (v['id'], len(desc))
 
@@ -36,4 +40,5 @@ with tempfile.TemporaryDirectory() as tmp:
     write_seo_pages(tmp, videos)
     assert not (Path(tmp) / 'v' / '999-removed').exists()
     assert len(list(Path(tmp).glob('v/*/index.html'))) == len(videos)
+    assert len(list(Path(tmp).glob('v/*/index.md'))) == len(videos)
 print(f'{len(videos)} video pages and sitemap entries are valid.')

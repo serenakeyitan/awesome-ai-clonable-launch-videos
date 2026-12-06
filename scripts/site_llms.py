@@ -1,5 +1,5 @@
 """Render /launchvideo/llms.txt: the collection for agents, newest first."""
-from site_seo import page_url
+from site_seo import markdown_url, page_url
 
 GALLERY = 'https://serenatan.org/launchvideo/'
 
@@ -20,6 +20,8 @@ def render_llms(videos):
         f'- MCP server (Streamable HTTP, OAuth sign-in): `{GALLERY}mcp`',
         f'- [Setup and usage (SKILL.md)]({GALLERY}agent/SKILL.md)',
         f'- [Video catalog (JSON)]({GALLERY}videos.json)',
+        f'- [Sitemap with every video page]({GALLERY}sitemap.xml)',
+        '- Every video page has a Markdown twin: append `index.md` to its URL.',
         f'- [Gallery]({GALLERY})',
         '- [Source on GitHub](https://github.com/serenakeyitan/awesome-ai-clonable-launch-videos)',
         '',
@@ -36,7 +38,7 @@ def render_llms(videos):
             '',
             notes(v),
             '',
-            f"[Watch MP4]({v['watchUrl']}) · [Original post]({v['source']}) · [Gallery card]({v['detailUrl']})",
+            f"[Markdown]({markdown_url(v)}) · [Watch MP4]({v['watchUrl']}) · [Original post]({v['source']}) · [Gallery card]({v['detailUrl']})",
             '',
         ]
     return '\n'.join(lines)
