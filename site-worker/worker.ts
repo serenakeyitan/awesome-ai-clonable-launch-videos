@@ -139,9 +139,10 @@ export default {
     assetUrl.pathname = url.pathname.slice(BASE_PATH.length);
     if (assetUrl.pathname === '/') assetUrl.pathname = '/index.html';
 
-    // One static page per video at /v/<id>-<slug>/ (scripts/site_seo.py). The
+    // One static page per video at /v/<id>-<slug>/ (scripts/site_seo.py) and the
+    // data page at /insights/ (scripts/site_insights.py). The
     // asset layer has html_handling "none", so map the directory to its index.
-    if (/^\/v\/[^/.]+\/?$/.test(assetUrl.pathname)) {
+    if (/^\/(v\/[^/.]+|insights)\/?$/.test(assetUrl.pathname)) {
       if (!assetUrl.pathname.endsWith('/')) {
         url.pathname += '/';
         return Response.redirect(url.toString(), 308);

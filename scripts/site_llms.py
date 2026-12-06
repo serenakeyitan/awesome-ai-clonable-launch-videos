@@ -20,6 +20,7 @@ def render_llms(videos):
         f'- MCP server (Streamable HTTP, OAuth sign-in): `{GALLERY}mcp`',
         f'- [Setup and usage (SKILL.md)]({GALLERY}agent/SKILL.md)',
         f'- [Video catalog (JSON)]({GALLERY}videos.json)',
+        f'- [Launch video data: length, format and style stats across the catalog]({GALLERY}insights/index.md)',
         f'- [Sitemap with every video page]({GALLERY}sitemap.xml)',
         '- Every video page has a Markdown twin: append `index.md` to its URL.',
         f'- [Gallery]({GALLERY})',
