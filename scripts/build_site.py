@@ -64,6 +64,13 @@ for video in json.loads((ROOT / 'data/videos.json').read_text()):
             shutil.copy2(source, target)
     sizes['/' + str(target.relative_to(OUT))] = target.stat().st_size
 (ROOT / 'site-worker/asset-sizes.json').write_text(json.dumps(sizes) + '\n')
+# Workers static assets cap each file at 25 MiB. Larger MP4s stay in the size
+# map (so the Worker serves them from R2) but are left out of the upload.
+ASSET_LIMIT = 25 * 1024 * 1024
+oversized = sorted(path for path, size in sizes.items() if size > ASSET_LIMIT)
+(OUT.parent / '.assetsignore').write_text(''.join(f'launchvideo{path}\n' for path in oversized))
+for path in oversized:
+    print(f'Not uploading {path} as a static asset (over 25 MiB); it must be in R2 (scripts/sync_media_r2.py).')
 verify_site(OUT)
 verify_runtime_assets(OUT)
 print(f'Built {OUT} with {len(videos)} published playable references.')
