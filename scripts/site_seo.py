@@ -220,7 +220,7 @@ def render_page(video, videos):
 </article>
 <h2>Similar launch videos</h2>
 <ul class="related">{cards}</ul>
-<footer><a href="/launchvideo/">All {len(videos)} launch videos</a> · <a href="/launchvideo/llms.txt">llms.txt</a> · <a href="/launchvideo/videos.json">videos.json</a> · <a href="https://github.com/serenakeyitan/awesome-ai-clonable-launch-videos">Source on GitHub</a></footer>
+<footer><a href="/launchvideo/">All {len(videos)} launch videos</a> · <a href="/launchvideo/insights/">Launch video data</a> · <a href="/launchvideo/llms.txt">llms.txt</a> · <a href="/launchvideo/videos.json">videos.json</a> · <a href="https://github.com/serenakeyitan/awesome-ai-clonable-launch-videos">Source on GitHub</a></footer>
 </main>
 </body>
 </html>
@@ -298,7 +298,8 @@ def render_sitemap(videos):
                 f"<video:publication_date>{esc(v['date'])}</video:publication_date></video:video>")
 
     newest = max((v.get('date') or '' for v in videos), default='')
-    rows = [f'  <url><loc>{GALLERY}</loc><lastmod>{newest}</lastmod></url>']
+    rows = [f'  <url><loc>{GALLERY}</loc><lastmod>{newest}</lastmod></url>',
+            f'  <url><loc>{GALLERY}insights/</loc><lastmod>{newest}</lastmod></url>']
     rows += [f"  <url><loc>{page_url(v)}</loc><lastmod>{v.get('snapshotDate') or v.get('date')}</lastmod>{video_tag(v)}</url>"
              for v in sorted(videos, key=lambda v: (str(v.get('date')), v['id']), reverse=True)]
     return ('<?xml version="1.0" encoding="UTF-8"?>\n'

@@ -59,3 +59,15 @@ test('video pages serve their directory index and redirect without a slash',asyn
  const redirect=await worker.fetch(new Request(page),env);
  assert.equal(redirect.status,308);assert.equal(redirect.headers.get('Location'),page+'/');
 });
+
+test('the insights page serves its directory index and redirects without a slash',async()=>{
+ const seen=[];
+ const env={ASSETS:{async fetch(req){seen.push(req.url);return new Response('<html>data</html>',{headers:{'Content-Type':'text/html'}});}}};
+ const page='https://serenatan.org/launchvideo/insights';
+ const response=await worker.fetch(new Request(page+'/'),env);
+ assert.equal(response.status,200);assert.deepEqual(seen,[page+'/index.html']);
+ const redirect=await worker.fetch(new Request(page),env);
+ assert.equal(redirect.status,308);assert.equal(redirect.headers.get('Location'),page+'/');
+ const md=await worker.fetch(new Request(page+'/index.md'),env);
+ assert.equal(md.status,200);assert.equal(seen.at(-1),page+'/index.md');
+});

@@ -11,6 +11,7 @@ from site_summary import render_summary
 from verify_site import verify_site, verify_runtime_assets
 from site_llms import render_llms
 from site_seo import page_url, write_seo_pages
+from site_insights import write_insights
 
 ROOT = Path(__file__).resolve().parent.parent
 parser = argparse.ArgumentParser(description=__doc__)
@@ -35,6 +36,7 @@ videos = json.loads((ROOT / 'data/videos.json').read_text())
 (OUT / 'index.html').write_text(render_summary(html, videos))
 (OUT / 'llms.txt').write_text(render_llms(videos))
 write_seo_pages(OUT, videos)
+write_insights(OUT, videos)
 for video in videos:
     video['video'] = video['watchUrl']
     video['pageUrl'] = page_url(video)
