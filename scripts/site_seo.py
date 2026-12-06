@@ -195,6 +195,7 @@ def render_page(video, videos):
 <meta name="twitter:image" content="{esc(poster_url(video))}">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png?v=popcorn-2">
 <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg?v=popcorn-2">
+<link rel="alternate" type="text/markdown" href="{url}index.md" title="Markdown">
 <link rel="alternate" type="text/plain" href="{GALLERY}llms.txt" title="llms.txt">
 <script type="application/ld+json">{json_ld(graph)}</script>
 <style>{STYLE}</style>
@@ -226,6 +227,66 @@ def render_page(video, videos):
 """
 
 
+def markdown_url(video):
+    return page_url(video) + 'index.md'
+
+
+def render_markdown(video, videos):
+    """Plain Markdown twin of the video page, for agents and answer engines."""
+    account = video.get('account') or ''
+    seconds = round(video.get('clipSeconds') or 0)
+    as_of = video.get('snapshotDate') or video.get('date')
+    remake = video.get('remakePrompt') or f"Remake this video's motion and vibe for my product:\n{video.get('source', '')}"
+    facts = [
+        ('Creator', f"[{account}]({handle_url(account)})" if handle_url(account) else account),
+        ('Launch date', video.get('date', '')),
+        ('Category', video.get('category', '')),
+        ('Visual style', ', '.join(video.get('styles') or [])),
+        ('Format', f"{video.get('ratio', '')}, {seconds}s, {'with audio' if video.get('hasAudio') else 'no audio'}"),
+        (f'Impressions (as of {as_of})', compact(video.get('impressions'))),
+        ('Plays / likes / bookmarks', ' / '.join(compact(video.get(k)) for k in ('views', 'likes', 'bookmarks'))),
+    ]
+    quote = '\n'.join('> ' + line for line in str(video.get('quote') or '').splitlines()) if video.get('quote') else ''
+    related_lines = [f"- [{o['title']}]({markdown_url(o)}) — {o.get('account', '')}" for o in related(video, videos)]
+    parts = [
+        f"# {video['title']} launch video",
+        '',
+        summary(video, 300),
+        '',
+        f"- Page: {page_url(video)}",
+        f"- Watch (MP4): {video['watchUrl']}",
+        f"- Original post: {video.get('source', '')}",
+        '',
+        *[f"- {k}: {v}" for k, v in facts if v],
+        '',
+        f"## What happens in the {video['title']} video",
+        '',
+        '\n\n'.join(notes_list(video)),
+        '',
+    ]
+    if quote:
+        parts += ['## Original post', '', quote, '']
+    parts += [
+        '## How to remake this launch video with AI',
+        '',
+        'Connect Claude, Claude Code, Codex or Cursor to the Serena Launch MCP server, then paste:',
+        '',
+        '```text',
+        remake,
+        '```',
+        '',
+        f"Connect once with: `{MCP_PROMPT}`",
+        '',
+        '## Similar launch videos',
+        '',
+        *related_lines,
+        '',
+        f"Source: Serena Launch ({GALLERY}) · All videos: {GALLERY}llms.txt",
+        '',
+    ]
+    return '\n'.join(parts)
+
+
 def render_sitemap(videos):
     def video_tag(v):
         seconds = round(v.get('clipSeconds') or 0)
@@ -252,5 +313,6 @@ def write_seo_pages(out, videos):
         target = out / page_path(video) / 'index.html'
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(render_page(video, videos))
+        (target.parent / 'index.md').write_text(render_markdown(video, videos))
     (out / 'sitemap.xml').write_text(render_sitemap(videos))
     return len(videos)

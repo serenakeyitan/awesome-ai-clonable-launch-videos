@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.serenakeyitan/serena-launch",
+  "title": "Serena Launch",
+  "description": "Curated viral launch videos with stats, breakdowns and remake prompts for your product.",
+  "version": "0.1.7",
+  "websiteUrl": "https://serenatan.org/launchvideo/",
+  "repository": {
+    "url": "https://github.com/serenakeyitan/awesome-ai-clonable-launch-videos",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://serenatan.org/launchvideo/mcp"
+    }
+  ]
+}
