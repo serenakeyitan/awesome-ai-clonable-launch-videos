@@ -49,3 +49,13 @@ test('a video missing from R2 falls back to the asset copy',async()=>{
  const env={MEDIA:{async head(){return null;},async get(){return null;}},ASSETS:{async fetch(){return new Response(new Uint8Array(100),{headers:{'Content-Length':'100','Content-Type':'video/mp4'}});}}};
  const r=await worker.fetch(new Request('https://serenatan.org/launchvideo/assets/34.mp4',{headers:{Range:'bytes=0-9'}}),env);assert.equal(r.status,206);assert.equal(r.headers.get('Content-Range'),'bytes 0-9/100');
 });
+
+test('video pages serve their directory index and redirect without a slash',async()=>{
+ const seen=[];
+ const env={ASSETS:{async fetch(req){seen.push(req.url);return new Response('<html>page</html>',{headers:{'Content-Type':'text/html'}});}}};
+ const page='https://serenatan.org/launchvideo/v/111-drew0x27-pinterest-pin-your-interests';
+ const response=await worker.fetch(new Request(page+'/'),env);
+ assert.equal(response.status,200);assert.deepEqual(seen,[page+'/index.html']);
+ const redirect=await worker.fetch(new Request(page),env);
+ assert.equal(redirect.status,308);assert.equal(redirect.headers.get('Location'),page+'/');
+});

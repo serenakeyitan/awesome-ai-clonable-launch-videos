@@ -1,4 +1,5 @@
 """Render /launchvideo/llms.txt: the collection for agents, newest first."""
+from site_seo import page_url
 
 GALLERY = 'https://serenatan.org/launchvideo/'
 
@@ -29,13 +30,13 @@ def render_llms(videos):
         meta = ' · '.join(filter(None, [v.get('account'), v.get('date'), v.get('category'), ', '.join(v.get('styles') or []),
                                         f"{v.get('ratio')}, {round(v.get('clipSeconds') or 0)}s"]))
         lines += [
-            f"### [{v['title']}]({v['detailUrl']})",
+            f"### [{v['title']}]({page_url(v)})",
             '',
             meta,
             '',
             notes(v),
             '',
-            f"[Watch MP4]({v['watchUrl']}) · [Original post]({v['source']})",
+            f"[Watch MP4]({v['watchUrl']}) · [Original post]({v['source']}) · [Gallery card]({v['detailUrl']})",
             '',
         ]
     return '\n'.join(lines)

@@ -10,6 +10,7 @@ from build_daily_stats import update_daily_stats
 from site_summary import render_summary
 from verify_site import verify_site, verify_runtime_assets
 from site_llms import render_llms
+from site_seo import page_url, write_seo_pages
 
 ROOT = Path(__file__).resolve().parent.parent
 parser = argparse.ArgumentParser(description=__doc__)
@@ -33,8 +34,10 @@ html = (OUT / 'index.html').read_text().replace('"assets/', '"https://serenatan.
 videos = json.loads((ROOT / 'data/videos.json').read_text())
 (OUT / 'index.html').write_text(render_summary(html, videos))
 (OUT / 'llms.txt').write_text(render_llms(videos))
+write_seo_pages(OUT, videos)
 for video in videos:
     video['video'] = video['watchUrl']
+    video['pageUrl'] = page_url(video)
     video['poster'] = 'https://raw.githubusercontent.com/serenakeyitan/awesome-ai-clonable-launch-videos/main/' + video['poster']
 (OUT / 'videos.json').write_text(json.dumps(videos, ensure_ascii=False) + '\n')
 # Media stays in the catalog repository. External canonical references are not
@@ -61,6 +64,13 @@ for video in json.loads((ROOT / 'data/videos.json').read_text()):
             shutil.copy2(source, target)
     sizes['/' + str(target.relative_to(OUT))] = target.stat().st_size
 (ROOT / 'site-worker/asset-sizes.json').write_text(json.dumps(sizes) + '\n')
+# Workers static assets cap each file at 25 MiB. Larger MP4s stay in the size
+# map (so the Worker serves them from R2) but are left out of the upload.
+ASSET_LIMIT = 25 * 1024 * 1024
+oversized = sorted(path for path, size in sizes.items() if size > ASSET_LIMIT)
+(OUT.parent / '.assetsignore').write_text(''.join(f'launchvideo{path}\n' for path in oversized))
+for path in oversized:
+    print(f'Not uploading {path} as a static asset (over 25 MiB); it must be in R2 (scripts/sync_media_r2.py).')
 verify_site(OUT)
 verify_runtime_assets(OUT)
 print(f'Built {OUT} with {len(videos)} published playable references.')
