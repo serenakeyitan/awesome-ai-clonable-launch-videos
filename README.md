@@ -7,14 +7,14 @@ An awesome collection of AI-clonable launch videos.
 ![Launch video collection](assets/collection.png)
 
 [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
-[![References](https://img.shields.io/badge/video_references-104-black)](#table-of-contents)
+[![References](https://img.shields.io/badge/video_references-105-black)](#table-of-contents)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 > A visual collection of launch videos worth studying — with playable MP4s, performance data, and copyable prompts to borrow their motion and vibe for your product with AI.
 
 For founders, designers, and builders making their next product launch. Browse a style, watch a reference, then copy the prompt and make it yours.
 
-**Every entry includes an inline video player, the video file, a remake prompt, and credit to the original creator.** The [live site](https://serenatan.org/launchvideo/) plays videos directly in the cards; all 104 high-resolution reference files are also included in [videos/](videos/).
+**Every entry includes an inline video player, the video file, a remake prompt, and credit to the original creator.** The [live site](https://serenatan.org/launchvideo/) plays videos directly in the cards; all 105 high-resolution reference files are also included in [videos/](videos/).
 
 Inspired by the visual + copyable-prompt format of [Awesome NotebookLM Templates](https://github.com/serenakeyitan/awesome-notebookLM-prompts).
 
@@ -120,6 +120,7 @@ The connector reads the current published library and workflow on every call. Ne
 - [Filippo Carnevale — Everyone Can Build a Product](#filippocarnvl-everyone-can-build-a-product)
 - [Granola — Crunched 2026](#meetgranola-crunched-2026)
 - [Pinterest — Pin Your Interests](#drew0x27-pinterest-pin-your-interests)
+- [Venmo — Splitting](#varcyyyy-venmo-splitting)
 
 ### [E. Dark, Gradient & Mixed Media](#dark-gradient-mixed-media)
 
@@ -3727,6 +3728,51 @@ https://x.com/Drew0x27/status/2127725073520120134
 | Included file | 0:34 — full clip |
 | Aspect ratio | 16:9 |
 | Reference resolution | 1280 × 720 |
+| Audio track | Present |
+
+</details>
+
+---
+
+<a id="varcyyyy-venmo-splitting"></a>
+
+### Venmo — Splitting
+
+https://github.com/user-attachments/assets/d695a030-66ae-4876-b67e-05d2d5d3f769
+
+**0:11 · 16:9 · 98.8K impressions · 36.9K plays**
+
+[▶ Watch video](https://serenatan.org/launchvideo/assets/112.mp4) · [MP4 file](videos/varcyyyy-venmo-splitting.mp4) · [Browse with stats](https://serenatan.org/launchvideo/#video-112)
+
+Opens on white as two translucent blue diagonal bands sweep across and the dark-blue words “split” and “ting” slide together into “splitting”. The frame cuts to a bright-blue geometric collage with a vertical rolling strip of “14”s on the left and a horizontal strip of digits on the right, with the white line “was never this easy” centered. A lime-yellow field shows a widely spaced blue “$ 3 4 7”. On white, four lime-green gradient pills, each with a small round portrait and “$87.00”, pop in around the digits, and a pixel arrow cursor clicks the rightmost pill. The scene turns to a blue sky with soft clouds, where a photo of a hand holding a phone showing the Venmo app and a photo of a customer paying at a food truck flank “skip the math”, then “skip the hassle”, with small floating arithmetic snippets (+5600-78.43, 473/8 + 298, $89900 + 18%). A quick white flash shows the blue circular V mark, then a full-bleed grid of blue pill shapes scrolls by: strings of currency symbols ($ € £ ₹ ₽), circles with arrows, and the words fast, simple and secure. A blue band transition reveals live-action street footage of a red double-decker bus in a dense city, with the V mark overlaid; below, white UI cards slide up in turn — “Budget” with a number, “4 more installments” with an orange slider, “Split the bill” with rk / ss / cr avatar circles, and an “Eating” block chart (50 / 30 / 20) — beside circular portrait photos and the line “Payments made social”. The closing frames are white with the blue “venmo” wordmark centered; a chain of circular portrait photos slides across the lower right and out, ending on the wordmark alone. Motion piece by @Varcyyyy (Varchasva), not an official @Venmo post; the caption says “GPT-6.3 MADE THIS IN JUST 6.9 SECONDS!!! OUR CLIENTS ARE GOING CRAZY!!”, claiming it was generated with GPT-6.3. Includes photographs of people, a photo of a hand holding a phone, and live-action street footage. An AAC 48 kHz stereo track is present (mean −23.2 dB, peak −4.7 dB).
+
+```text
+Remake this video's motion and vibe for my product:
+https://x.com/Varcyyyy/status/2131569781367271769
+```
+
+*Source: [@Varcyyyy](https://x.com/Varcyyyy/status/2131569781367271769) · 2026-12-11*
+
+<details>
+<summary>Metadata & stats</summary>
+
+| Metadata | Value |
+| --- | --- |
+| Posting account | @Varcyyyy |
+| Post date | 2026-12-11 |
+| Stats snapshot (PT) | 2026-12-12 |
+| Post impressions | 98,804 |
+| Video plays | 36,936 |
+| Likes | 2,222 |
+| Bookmarks | 1,447 |
+| Reposts | 52 |
+| Replies | 68 |
+| Quotes | 9 |
+| Account followers | 8,559 |
+| Original duration | 0:11 |
+| Included file | 0:11 — full clip |
+| Aspect ratio | 16:9 |
+| Reference resolution | 1920 × 1080 |
 | Audio track | Present |
 
 </details>
