@@ -40,7 +40,7 @@ const track = (...args) => telemetry.then(api => api?.track(...args) ?? false).c
   const setupButtons = [...document.querySelectorAll('button[data-client]')];
   const panel = document.getElementById('client-setup');
   const vsCode = 'https://vscode.dev/redirect/mcp/install?' + new URLSearchParams({name:'serena-launch',config:JSON.stringify({type:'http',url:endpoint})});
-  const claudeWeb = 'https://claude.ai/customize/connectors?' + new URLSearchParams({modal:'add-custom-connector',connectorName:'Serena Launch',connectorUrl:endpoint});
+  const claudeWeb = 'https://claude.ai/directory/connectors/serena-launch';
   const morePanel = `
     <div class="connection-option"><h3>Claude web</h3><a class="connection-action" data-client="claude-web" href="${esc(claudeWeb)}" target="_blank" rel="noopener">Connect <span aria-hidden="true">↗</span></a></div>
     <details class="connection-option"><summary>Grok <span class="connection-disclosure">Manual setup</span></summary><div class="connection-detail"><p>Sign in to <a href="https://grok.com/connectors" target="_blank" rel="noopener">Connectors ↗</a>, select <strong>New Connector → Custom</strong>, paste this URL and sign in to Serena Launch.</p>${codeBlock('url','Copy Grok server URL')}</div></details>

@@ -9,7 +9,7 @@ import {recordingRoutes,cleanupDeletedRecordings} from './recording.mjs';
 import {communityRoutes,cleanupCommunity,uploadSchema,createCommunityUpload,publishCommunityVideo} from './community.mjs';
 
 const BASE = '/launchvideo';
-const CLAUDE_CONNECT_URL = 'https://claude.ai/customize/connectors?' + new URLSearchParams({modal:'add-custom-connector',connectorName:'Serena Launch',connectorUrl:'https://serenatan.org/launchvideo/mcp'});
+const CLAUDE_CONNECT_URL = 'https://claude.ai/directory/connectors/serena-launch';
 export const LIST_CACHE_HINTS = Object.freeze({
   'server/discover':{ttlMs:60*60*1000, cacheScope:'private'},
   'tools/list':{ttlMs:60*60*1000, cacheScope:'private'}
